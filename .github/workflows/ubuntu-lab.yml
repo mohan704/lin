@@ -1,0 +1,25 @@
+
+name: Ubuntu Interactive Lab
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ubuntu:
+    name: Ubuntu SSH Lab
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install basic tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y htop curl wget git
+
+      - name: Start tmate SSH session
+        uses: mxschmitt/action-tmate@v4
+        with:
+          ssh: true
+          web: true
